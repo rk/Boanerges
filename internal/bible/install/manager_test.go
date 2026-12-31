@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"boanerges/internal/bible/bundled"
 	"boanerges/internal/bible/bootstrap"
+	"boanerges/internal/bible/bundled"
 	"boanerges/internal/bible/catalog"
 	bibleimport "boanerges/internal/bible/import"
 	"boanerges/internal/bible/import/swordfmt"

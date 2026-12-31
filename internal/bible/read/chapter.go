@@ -15,9 +15,9 @@ var paragraphStart = regexp.MustCompile(`(?i)<(p|div)\b`)
 
 // Verse is one verse in a chapter response.
 type Verse struct {
-	Number          int    `json:"number"`
-	Text            string `json:"text"`
-	ParagraphStart  bool   `json:"paragraphStart,omitempty"`
+	Number         int    `json:"number"`
+	Text           string `json:"text"`
+	ParagraphStart bool   `json:"paragraphStart,omitempty"`
 }
 
 // Chapter matches legacy ChapterResource JSON.

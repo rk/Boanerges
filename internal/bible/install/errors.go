@@ -3,9 +3,9 @@ package install
 import "errors"
 
 var (
-	ErrNotFound       = errors.New("not found")
-	ErrConflict       = errors.New("conflict")
-	ErrUnprocessable  = errors.New("unprocessable")
+	ErrNotFound      = errors.New("not found")
+	ErrConflict      = errors.New("conflict")
+	ErrUnprocessable = errors.New("unprocessable")
 )
 
 type Error struct {

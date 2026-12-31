@@ -2,8 +2,8 @@ package usfm_test
 
 import (
 	"os"
-	"strings"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"boanerges/internal/bible/import/usfm"

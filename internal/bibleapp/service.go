@@ -277,4 +277,3 @@ func (s *DictionaryService) ensureDictionary() error {
 	}
 	return nil
 }
-

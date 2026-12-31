@@ -8,17 +8,17 @@ import (
 
 // Config holds parsed SWORD module .conf fields.
 type Config struct {
-	ModuleKey   string
-	Abbrev      string
-	Description string
-	DataPath    string
-	ModDrv      string
-	SourceType  string
-	Encoding    string
-	Compress    string
-	BlockType   string
+	ModuleKey     string
+	Abbrev        string
+	Description   string
+	DataPath      string
+	ModDrv        string
+	SourceType    string
+	Encoding      string
+	Compress      string
+	BlockType     string
 	Versification string
-	About       string
+	About         string
 }
 
 // Metadata is catalog-facing fields from a conf file.

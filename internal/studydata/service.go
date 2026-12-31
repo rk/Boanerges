@@ -61,9 +61,9 @@ func (s *Service) NotesPut(bookID string, chapter int, content string) error {
 }
 
 type ScribeVerse struct {
-	Verse           int    `json:"verse"`
-	Text            string `json:"text"`
-	ParagraphStart  bool   `json:"paragraphStart,omitempty"`
+	Verse          int    `json:"verse"`
+	Text           string `json:"text"`
+	ParagraphStart bool   `json:"paragraphStart,omitempty"`
 }
 
 func (s *Service) ScribeGet(bookID string, chapter int) ([]ScribeVerse, error) {

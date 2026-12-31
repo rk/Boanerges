@@ -14,9 +14,9 @@ import (
 )
 
 type blockMeta struct {
-	compOffset  uint32
-	compSize    uint32
-	uncompSize  uint32
+	compOffset uint32
+	compSize   uint32
+	uncompSize uint32
 }
 
 type verseEntry struct {
@@ -187,7 +187,7 @@ func (td *testamentData) decompressBlock(blockNum uint16) ([]byte, error) {
 	if int(blockNum) >= len(blocks) {
 		return nil, fmt.Errorf("block %d out of range", blockNum)
 	}
- blk := blocks[blockNum]
+	blk := blocks[blockNum]
 	end := int(blk.compOffset + blk.compSize)
 	if end > len(td.bzz) {
 		return nil, fmt.Errorf("compressed slice out of range")

@@ -4,8 +4,8 @@ import (
 	"log"
 	"runtime"
 
-	"boanerges/internal/bible/bootstrap"
 	"boanerges/internal/appchrome"
+	"boanerges/internal/bible/bootstrap"
 	"boanerges/internal/bibleapp"
 	"boanerges/internal/settings"
 	"boanerges/internal/studydata"

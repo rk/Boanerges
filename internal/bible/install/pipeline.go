@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"boanerges/internal/bible/progress"
 	"boanerges/internal/bible/catalog"
 	bibleimport "boanerges/internal/bible/import"
 	"boanerges/internal/bible/markup"
+	"boanerges/internal/bible/progress"
 	"boanerges/internal/bible/schema"
 	"boanerges/internal/bible/swordpath"
 	"boanerges/internal/bible/translations"
@@ -21,16 +21,16 @@ import (
 )
 
 type Pipeline struct {
-	catalog     *catalog.Catalog
-	store       *translations.Store
-	schema      *schema.Manager
-	importers   *bibleimport.Registry
-	formatter   *markup.Formatter
-	swordRoots  []string
-	localSword  string
-	tmpDir      string
-	progress    *progress.Emitter
-	httpClient  *http.Client
+	catalog    *catalog.Catalog
+	store      *translations.Store
+	schema     *schema.Manager
+	importers  *bibleimport.Registry
+	formatter  *markup.Formatter
+	swordRoots []string
+	localSword string
+	tmpDir     string
+	progress   *progress.Emitter
+	httpClient *http.Client
 }
 
 func NewPipeline(

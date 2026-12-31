@@ -88,9 +88,16 @@ declare global {
   // eslint-disable-next-line no-var
   var mygo: {
     call(method: string, ...args: unknown[]): Promise<unknown>;
+    callWith(method: string, args: unknown[], options?: unknown): Promise<unknown>;
     channel(onmessage?: (msg: unknown) => void): { postMessage: (msg: unknown) => void; close: () => void };
+    source(): { send: (msg: unknown) => void; close: () => void };
     on(name: string, listener: (payload: unknown) => void): () => void;
     once(name: string, listener: (payload: unknown) => void): () => void;
+    locale: string;
+    dir: "ltr" | "rtl";
+    windowActive: boolean;
+    preferences: Record<string, unknown>;
+    window: Record<string, unknown>;
   };
 }
 
@@ -258,21 +265,43 @@ export function installMygoMock(mode: string = "1"): void {
     "AppChrome.OpenFeedback": () => undefined,
   };
 
+  const invoke = (method: string, args: unknown[]) => {
+    const fn = handlers[method];
+    if (!fn) {
+      return Promise.reject(new Error(`mock: unknown method ${method}`));
+    }
+    try {
+      return Promise.resolve(fn(...args));
+    } catch (err) {
+      return Promise.reject(err);
+    }
+  };
+
+  const noopWindow = new Proxy(
+    {},
+    {
+      get: () => async () => undefined,
+    },
+  );
+
   globalThis.mygo = {
     call(method: string, ...args: unknown[]) {
-      const fn = handlers[method];
-      if (!fn) {
-        return Promise.reject(new Error(`mock: unknown method ${method}`));
-      }
-      try {
-        return Promise.resolve(fn(...args));
-      } catch (err) {
-        return Promise.reject(err);
-      }
+      return invoke(method, args);
+    },
+    callWith(method: string, args: unknown[]) {
+      return invoke(method, args);
     },
     channel() {
       return { postMessage: () => {}, close: () => {} };
     },
+    source() {
+      return { send: () => {}, close: () => {} };
+    },
+    locale: "en",
+    dir: "ltr",
+    windowActive: true,
+    preferences: {},
+    window: noopWindow,
     on(name: string, listener: (payload: unknown) => void) {
       if (!listeners.has(name)) listeners.set(name, new Set());
       listeners.get(name)!.add(listener);
