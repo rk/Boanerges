@@ -47,8 +47,8 @@ func TestImportBundledASVIntoSchema(t *testing.T) {
 	booksTable, _ := mgr.BooksTable("asvtest")
 	versesTable, _ := mgr.VersesTable("asvtest")
 	err = mgr.DB().QueryRow(`
-		SELECT v.text FROM `+versesTable+` v
-		JOIN `+booksTable+` b ON b.id = v.book_id
+		SELECT v.text FROM ` + versesTable + ` v
+		JOIN ` + booksTable + ` b ON b.id = v.book_id
 		WHERE b.osis_id = 'gen' AND v.chapter = 1 AND v.verse = 1`).Scan(&text)
 	if err != nil {
 		t.Fatal(err)

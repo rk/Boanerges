@@ -23,7 +23,7 @@ func TestRebuildFtsBSBScale(t *testing.T) {
 		t.Skip("user bible.sqlite not present")
 	}
 	dst := filepath.Join(t.TempDir(), "bench.sqlite")
- copyFile(t, src, dst)
+	copyFile(t, src, dst)
 
 	mgr, err := schema.Open(dst)
 	if err != nil {

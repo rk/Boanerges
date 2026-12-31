@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"boanerges/internal/bible/bundled"
 	"boanerges/internal/bible/bootstrap"
+	"boanerges/internal/bible/bundled"
 	"boanerges/internal/bible/schema"
 	"boanerges/internal/bibleapp"
 	"boanerges/internal/dictionary"

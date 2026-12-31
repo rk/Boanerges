@@ -134,11 +134,11 @@ func (s *Store) ListIncomplete() ([]Record, error) {
 }
 
 type CreateParams struct {
-	Abbrev   string
-	Name     string
-	Format   string
-	About    string
-	Bundled  bool
+	Abbrev  string
+	Name    string
+	Format  string
+	About   string
+	Bundled bool
 }
 
 func (s *Store) Create(p CreateParams) (*Record, error) {

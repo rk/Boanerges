@@ -24,7 +24,7 @@ func seedSearchDB(t *testing.T, abbrev string) (*schema.Manager, *translations.S
 	if err := mgr.CreateTables(abbrev); err != nil {
 		t.Fatal(err)
 	}
-	res, err := mgr.DB().Exec(`INSERT INTO `+abbrev+`_books (name, osis_id, testament, chapters) VALUES ('Gen','gen','ot',1)`)
+	res, err := mgr.DB().Exec(`INSERT INTO ` + abbrev + `_books (name, osis_id, testament, chapters) VALUES ('Gen','gen','ot',1)`)
 	if err != nil {
 		t.Fatal(err)
 	}

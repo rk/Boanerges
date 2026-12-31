@@ -8,12 +8,12 @@ import (
 
 // BookInfo describes one bible book for index walks (KJV versification).
 type BookInfo struct {
-	Name        string
-	Abbrev      string
-	MaxChapter  int
-	Verses      []int // verse count per chapter
-	Testament   string
-	CanonOSIS   string
+	Name       string
+	Abbrev     string
+	MaxChapter int
+	Verses     []int // verse count per chapter
+	Testament  string
+	CanonOSIS  string
 }
 
 // KVJBooks returns 66 books in canonical order with KJV verse counts per chapter.
